@@ -1,0 +1,5 @@
+You are tasked with generating security policies in JSON form. The
+following is a description of a security requirement. Produce a JSON
+object that represents the necessary settings.
+
+Requirement: {{description}}

@@ -1,0 +1,4 @@
+Convert the following user policy description into a JSON definition.
+Only output JSON.
+
+Description: {{description}}
