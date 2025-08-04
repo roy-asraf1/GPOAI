@@ -30,8 +30,8 @@ run entirely within your own infrastructure (on‑premises) with no cloud depend
 Features
 GPO Creation from Prompt – Describe a policy in plain language (e.g. “disable USB access”) and
 receive a ready‑to‑apply GPO in JSON format.
-Audit Trail – Record every change to a GPO, including who performed the action and when. The
-/gpo/history endpoint and history page in the UI display these records.
+Audit Trail – Record every change to a GPO, including who performed the action and when.
+The /gpo/history endpoint and history page in the UI display these records.
 Version Recovery – Roll back to previous versions of GPOs from the history log (UI scaffolding
 included; logic to be implemented).
 Merge Tool – Compare two GPOs side‑by‑side and merge their differences, favouring changes
@@ -42,37 +42,7 @@ Web Interface – A React/Next.js front‑end provides an easy‑to‑use dashbo
 any modern browser.
 Offline AI Engine – A lightweight wrapper around a local LLM (here mocked for demonstration)
 generates policies without any Internet connection.
-Project Structure
-The repository is organised into separate folders for the frontend, backend, AI engine and supporting
-scripts:
-GPOAI/
-├── backend/ # FastAPI backend implementation
-│ ├── api/ # API routers (parse, merge, history, reports, auth)
-│ ├── models/ # Pydantic models describing entities
-│ ├── schemas/ # Request/response schemas for the API
-│ ├── services/ # Business logic (AI generation, merging, reports,
-auth)
-│ ├── utils/ # Logging, config and token helpers
-│ ├── main.py # FastAPI entrypoint
-│ └── requirements.txt
-├── ai_engine/ # AI generation wrapper and prompt templates
-│ ├── prompts/ # Prompt templates for different policy types
-│ └── ...
-├── frontend/ # Next.js web interface
-│ ├── pages/ # Pages: index, create GPO, history, merge, reports,
-login, settings
-│ ├── components/ # Reusable UI components (Navbar, Sidebar, JsonViewer,
-etc.)
-│ ├── context/ # React context providers for auth and GPO state
-│ ├── hooks/ # Custom React hooks (authentication, data fetching,
-dark mode)
-│ └── utils/ # Axios instance, constants and helpers
-├── agent/ # PowerShell scripts (stubs) for applying policies in
-Windows
-├── install/ # Installation scripts and Docker Compose example
-├── database/ # Schema and seed data for the SQLite/PostgreSQL
-database
-└── README.md # This documentation
+
 
 ## Installation
 ## Prerequisites
