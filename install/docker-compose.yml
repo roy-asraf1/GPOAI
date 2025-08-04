@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - AI_ENGINE_URL=http://ai-engine:8001
+      - DATABASE_URL=sqlite:///data/gpoai.db
+      - SECRET_KEY=super-secret-key
+    depends_on:
+      - ai-engine
+  ai-engine:
+    build:
+      context: ../ai-engine
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+  database:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: gpoai
+      POSTGRES_PASSWORD: gpoai
+      POSTGRES_DB: gpoai
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
