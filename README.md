@@ -73,12 +73,15 @@ It exposes the following endpoints:
 
 ## 4. Install Frontend Dependencies (Optional)
 If you wish to use the web interface, install Node dependencies and start the development server:
-**cd frontend**
-**npm install**
-**npm run dev**
+- **cd frontend**
+- **npm install**
+- **npm run dev**
 
-The UI will be available at http://localhost:3000 and communicates with the backend running on
-port 8000 (configured in frontend/config/index.ts ). Pages include:
+The UI will be available at http://localhost:3000 
+
+and communicates with the backend running onport 8000 (configured in frontend/config/index.ts ). 
+
+### Pages include:
 Home – Quick links to other sections.
 Create GPO – Enter a prompt and see generated JSON.
 History – View the audit trail.
