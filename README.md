@@ -56,7 +56,7 @@ cd GPOAI
 
 ## 2. Install Backend Dependencies
 Install the Python packages needed by the backend:
-python -m pip install -r backend/requirements.txt
+**python -m pip install -r backend/requirements.txt**
 This will install FastAPI, uvicorn, httpx, pydantic and other essentials.
 
 ## 3. Run the Backend
