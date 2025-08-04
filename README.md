@@ -61,19 +61,21 @@ This will install FastAPI, uvicorn, httpx, pydantic and other essentials.
 
 ## 3. Run the Backend
 From the project root, start the FastAPI application using uvicorn:
-uvicorn backend.main:app --reload --port 8000
-The API will be reachable at http://localhost:8000 . It exposes the following endpoints:
-POST /gpo/parse – Convert a natural language prompt into GPO JSON.
-POST /gpo/merge – Merge two GPO JSON objects.
-GET /gpo/history – Retrieve the audit trail.
-GET /gpo/reports – Retrieve a summary of current policies.
-POST /login and POST /register – Basic authentication endpoints.
+**uvicorn backend.main:app --reload --port 8000**
+
+The API will be reachable at http://localhost:8000 .
+It exposes the following endpoints:
+- POST /gpo/parse – Convert a natural language prompt into GPO JSON.
+- POST /gpo/merge – Merge two GPO JSON objects.
+- GET /gpo/history – Retrieve the audit trail.
+- GET /gpo/reports – Retrieve a summary of current policies.
+- POST /login and POST /register – Basic authentication endpoints.
 
 ## 4. Install Frontend Dependencies (Optional)
 If you wish to use the web interface, install Node dependencies and start the development server:
-cd frontend
-npm install
-npm run dev
+**cd frontend**
+**npm install**
+**npm run dev**
 
 The UI will be available at http://localhost:3000 and communicates with the backend running on
 port 8000 (configured in frontend/config/index.ts ). Pages include:
