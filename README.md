@@ -2,6 +2,10 @@
 # GPOAI
 
 ⚙️ **GPOAI** is a modern, on-premises Group Policy management assistant, enhanced with AI capabilities for smart policy generation, auditing, and controlled deployment.
+**GPOAI** is a proof-of-concept system for managing Group Policy Objects (GPOs) using natural language commands and a local AI engine – with no cloud dependency.
+
+> ✅ Fully On-Premises  
+> 🛑 No Internet Required
 
 ---
 
@@ -22,87 +26,135 @@
 - **Database**: PostgreSQL / SQLite
 
 ---
+## 🚀 Features
 
-GPOAI – AI‑Assisted Group Policy Management
-GPOAI is a proof‑of‑concept system that helps administrators create, manage and audit Group Policy
-Objects (GPOs) using natural language prompts and an offline large language model. It is designed to
-run entirely within your own infrastructure (on‑premises) with no cloud dependencies.
-Features
-GPO Creation from Prompt – Describe a policy in plain language (e.g. “disable USB access”) and
-receive a ready‑to‑apply GPO in JSON format.
-Audit Trail – Record every change to a GPO, including who performed the action and when.
-The /gpo/history endpoint and history page in the UI display these records.
-Version Recovery – Roll back to previous versions of GPOs from the history log (UI scaffolding
-included; logic to be implemented).
-Merge Tool – Compare two GPOs side‑by‑side and merge their differences, favouring changes
-from the second object on conflict.
-Reporting Dashboard – View and filter existing GPOs by status, scope or type. Export
-functionality can be added easily.
-Web Interface – A React/Next.js front‑end provides an easy‑to‑use dashboard accessible from
-any modern browser.
-Offline AI Engine – A lightweight wrapper around a local LLM (here mocked for demonstration)
-generates policies without any Internet connection.
+- **📝 GPO Creation from Prompt**  
+  Describe a policy in plain language (e.g., _“disable USB access”_) and receive a ready-to-apply GPO in JSON format.
 
+- **📜 Audit Trail**  
+  Every change to a GPO is logged with user and timestamp.  
+  Accessible via `/gpo/history` and the **History** UI page.
 
-## Installation
-## Prerequisites
-Python 3.8+ – Required for the FastAPI backend.
-Node.js (16+) – Required for the Next.js frontend (optional if you only need the API).
-PowerShell – Required on Windows if you intend to run the agent scripts.
+- **♻️ Version Recovery**  
+  Roll back to previous versions of GPOs using the version history.  
+  *(UI is ready; backend logic to be implemented)*
 
-## 1. Clone or Extract the Repository
-Unzip the project archive and navigate into the extracted GPOAI folder:
-cd GPOAI
+- **🧬 Merge Tool**  
+  Compare two GPO JSONs side-by-side and merge their differences.  
+  Conflicts favor changes from the second object.
 
-## 2. Install Backend Dependencies
-Install the Python packages needed by the backend:
-**python -m pip install -r backend/requirements.txt**
-This will install FastAPI, uvicorn, httpx, pydantic and other essentials.
+- **📊 Reporting Dashboard**  
+  View and filter GPOs by type, scope, and status.  
+  *(Export functionality is easy to add)*
 
-## 3. Run the Backend
-From the project root, start the FastAPI application using uvicorn:
-**uvicorn backend.main:app --reload --port 8000**
+- **🌐 Web Interface**  
+  Built with **React** and **Next.js**, accessible via any modern browser.
 
-The API will be reachable at http://localhost:8000 .
-It exposes the following endpoints:
-- POST /gpo/parse – Convert a natural language prompt into GPO JSON.
-- POST /gpo/merge – Merge two GPO JSON objects.
-- GET /gpo/history – Retrieve the audit trail.
-- GET /gpo/reports – Retrieve a summary of current policies.
-- POST /login and POST /register – Basic authentication endpoints.
+- **🧠 Offline AI Engine**  
+  A lightweight mock LLM that runs locally with no Internet required.  
+  Replaceable with real models like [Ollama](https://ollama.ai).
 
-## 4. Install Frontend Dependencies (Optional)
-If you wish to use the web interface, install Node dependencies and start the development server:
-- **cd frontend**
-- **npm install**
-- **npm run dev**
-
-The UI will be available at http://localhost:3000 
-
-and communicates with the backend running onport 8000 (configured in frontend/config/index.ts ). 
-
-### Pages include:
-Home – Quick links to other sections.
-Create GPO – Enter a prompt and see generated JSON.
-History – View the audit trail.
-Merge GPOs – Paste two JSON objects and merge them.
-Reports – View the list of current policies.
-Login/Settings – Placeholder authentication and configuration pages.
-
-## 5. PowerShell Agent Scripts
-The agent/ folder contains placeholder PowerShell scripts ( gpo_apply.ps1 , ad_utils.ps1 etc.)
-that show where GPO application and logging logic would live when integrating with Windows Server
-and Active Directory. These scripts are not functional in this demonstration.
+---
 
 
-# Notes
-The AI engine here is mocked for demonstration; it returns predefined JSON snippets based on
-keywords. To connect a real model (e.g. via Ollama) you would implement HTTP calls in
-ai_engine/ollama_client.py .
-Authentication is a simple in‑memory stub. For production you should store passwords hashed
-in a database and issue JWT tokens.
-The database folder includes a SQLite schema and seed data. You can use SQLite for testing or
-configure PostgreSQL via the provided docker-compose.yml .
-Contributing
-Feel free to extend this skeleton by adding real database models, integrating an actual local LLM,
-improving the UI and implementing full GPO application logic. Pull requests and issues are welcome!
+## ⚙️ Installation Guide
+
+### 📋 Prerequisites
+
+- **Python 3.8+** – Required for running the FastAPI backend  
+- **Node.js 16+** – Required for running the React frontend *(optional)*  
+- **PowerShell** – Required for agent scripts used with Active Directory
+
+---
+
+### 2️⃣ Install Backend Dependencies
+
+```bash
+python -m pip install -r backend/requirements.txt
+```
+
+This will install the necessary packages, including:  
+- FastAPI  
+- Uvicorn  
+- HTTPX  
+- Pydantic
+
+---
+
+### 3️⃣ Run the Backend Server
+
+```bash
+uvicorn backend.main:app --reload --port 8000
+```
+
+📍 The API will be available at: `http://localhost:8000`
+
+#### Available Endpoints:
+
+| Method | Path            | Description                                  |
+|--------|------------------|----------------------------------------------|
+| POST   | `/gpo/parse`     | Convert a natural prompt into GPO JSON       |
+| POST   | `/gpo/merge`     | Merge two GPO JSON objects                   |
+| GET    | `/gpo/history`   | View change history (Audit Trail)            |
+| GET    | `/gpo/reports`   | View a summary of current GPOs               |
+| POST   | `/login`         | User login *(stub only)*                     |
+| POST   | `/register`      | User registration *(stub only)*              |
+
+---
+
+### 4️⃣ (Optional) Run the Frontend Interface
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+🌐 The interface will be available at: `http://localhost:3000`  
+(Communicates with backend on port 8000 – configured in `frontend/config/index.ts`)
+
+#### UI Pages:
+
+- **Home** – Navigation dashboard  
+- **Create GPO** – Input natural prompt and generate JSON  
+- **History** – View GPO changes  
+- **Merge GPOs** – Compare and merge two JSON files  
+- **Reports** – View current GPO list  
+- **Login / Settings** – Basic UI for demo purposes
+
+---
+
+### 5️⃣ PowerShell Agent Scripts (Demo Only)
+
+The `agent/` folder includes demo scripts like:
+
+- `gpo_apply.ps1`  
+- `ad_utils.ps1`
+
+These represent where you'd apply GPOs and interact with Active Directory.
+
+---
+
+### 🧪 Notes for Development
+
+- 🤖 AI engine is currently mocked – you can connect a real engine (e.g., Ollama) by modifying `ai_engine/ollama_client.py`
+- 🔐 Authentication is basic and in-memory – use hashed passwords and JWTs for production
+- 🗃️ Database:  
+  - SQLite schema and test data are provided in `database/`  
+  - PostgreSQL can be used via `docker-compose.yml`
+
+---
+
+### 🧱 Project Structure
+
+```bash
+GPOAI/
+├── backend/                # FastAPI backend
+│   └── main.py             # API entry point
+├── frontend/               # React + Next.js UI
+├── agent/                  # PowerShell scripts (demo only)
+├── ai_engine/              # NLP integration layer
+├── database/               # DB schema and sample data
+├── docker-compose.yml      # PostgreSQL setup (optional)
+└── README.md
+```
